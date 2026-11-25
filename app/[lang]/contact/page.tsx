@@ -1,3 +1,4 @@
+import Accordion from "@/components/Accordion";
 import MailForm from "@/components/MailForm";
 import { ButtonLink, Container, Eyebrow, PageHero, SectionTitle } from "@/components/ui";
 import { loadPage, pageMetadata } from "@/lib/i18n";
@@ -58,7 +59,7 @@ export default async function ContactPage({ params }: Props) {
         <Container className="grid gap-10 py-20 lg:grid-cols-2">
           <div>
             <h2 className="mb-5 text-2xl font-black text-navy">{c.info.title}</h2>
-            <div className="border border-navy/10 bg-white">
+            <div className="overflow-hidden rounded-xl border border-navy/10 bg-white shadow-sm">
               {infoRows.map((row) => (
                 <div key={row.label} className="border-b border-navy/10 p-5">
                   <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-gold">{row.label}</p>
@@ -75,8 +76,18 @@ export default async function ContactPage({ params }: Props) {
             </div>
           </div>
 
-          <div id="message" className="scroll-mt-20 bg-navy p-6 sm:p-8">
-            <h2 className="mb-5 text-2xl font-black text-white">{c.form.title}</h2>
+          <div
+            id="message"
+            className="scroll-mt-20 self-start rounded-xl border-t-4 border-gold bg-navy p-6 shadow-2xl shadow-navy/25 sm:p-10"
+          >
+            <div className="mb-8 flex items-center gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold">
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
+                  <path d="M3 6h18v12H3zM3 6l9 7 9-7" />
+                </svg>
+              </span>
+              <h2 className="text-2xl font-black text-white sm:text-3xl">{c.form.title}</h2>
+            </div>
             <MailForm
               dark
               subject={c.form.mailSubject}
@@ -130,14 +141,11 @@ export default async function ContactPage({ params }: Props) {
       {/* FAQ */}
       <section className="bg-mist">
         <Container className="py-20">
-          <SectionTitle eyebrow={c.faq.eyebrow} title={c.faq.title} />
-          <div data-hover="line-left" className="grid gap-px md:grid-cols-2">
-            {c.faq.items.map((item) => (
-              <div key={item.q} className="bg-white p-6">
-                <h3 className="font-bold text-navy">{item.q}</h3>
-                <p className="mt-2 text-sm">{item.a}</p>
-              </div>
-            ))}
+          <div className="text-center">
+            <SectionTitle eyebrow={c.faq.eyebrow} title={c.faq.title} />
+          </div>
+          <div className="mx-auto max-w-3xl">
+            <Accordion items={c.faq.items} />
           </div>
         </Container>
       </section>

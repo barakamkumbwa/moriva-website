@@ -79,21 +79,23 @@ export default async function InvestmentPage({ params }: Props) {
             <p className="mt-5 font-bold">{p.enquiry.intro}</p>
             <p className="mt-4 text-sm italic text-ink/70">{p.enquiry.disclaimer}</p>
           </div>
-          <MailForm
-            subject={p.enquiry.subject}
-            submitLabel={p.enquiry.submit}
-            selectPlaceholder={t.common.selectPlaceholder}
-            note={t.common.mailNote}
-            fields={[
-              { name: "name", label: f.name, required: true },
-              { name: "institution", label: f.institution, required: true },
-              { name: "email", label: f.email, type: "email", required: true },
-              { name: "phone", label: f.phone, type: "tel" },
-              { name: "sector", label: f.sector, type: "select", options: t.home.sectors.items.map((s) => s.title) },
-              { name: "type", label: f.type, type: "select", options: p.models.items.map((m) => m.title) },
-              { name: "idea", label: f.idea, type: "textarea", required: true },
-            ]}
-          />
+          <div className="self-start rounded-xl border-t-4 border-gold bg-white p-6 shadow-2xl shadow-navy/10 sm:p-10">
+            <MailForm
+              subject={p.enquiry.subject}
+              submitLabel={p.enquiry.submit}
+              selectPlaceholder={t.common.selectPlaceholder}
+              note={t.common.mailNote}
+              fields={[
+                { name: "name", label: f.name, required: true },
+                { name: "institution", label: f.institution, required: true },
+                { name: "email", label: f.email, type: "email", required: true },
+                { name: "phone", label: f.phone, type: "tel" },
+                { name: "sector", label: f.sector, type: "select", options: t.home.sectors.items.map((s) => s.title) },
+                { name: "type", label: f.type, type: "select", options: p.models.items.map((m) => m.title) },
+                { name: "idea", label: f.idea, type: "textarea", required: true },
+              ]}
+            />
+          </div>
         </Container>
       </section>
     </>
