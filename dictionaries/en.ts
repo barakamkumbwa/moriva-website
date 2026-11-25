@@ -16,7 +16,6 @@ export const en = {
     governance: "Governance",
     contact: "Contact",
     menu: "Menu",
-    close: "Close",
   },
 
   footer: {
@@ -122,7 +121,6 @@ export const en = {
   common: {
     previous: "Previous",
     next: "Next",
-    close: "Close",
     backToTop: "Back to top",
     inPreparation: "In Preparation",
     firstPhase: "First-Phase Priority",

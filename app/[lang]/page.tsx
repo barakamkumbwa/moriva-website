@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import AnnouncementBar from "@/components/AnnouncementBar";
 import CardCarousel, { type Card } from "@/components/CardCarousel";
 import CountUp from "@/components/CountUp";
-import HeroCarousel, { type Slide } from "@/components/HeroCarousel";
 import { delay, pad } from "@/components/ui";
 import { href, loadPage } from "@/lib/i18n";
 import { routes } from "@/lib/site";
@@ -20,6 +18,27 @@ function Label({ children, light = false }: { children: React.ReactNode; light?:
   return <p className={`text-sm font-bold ${light ? "text-gold" : "text-gold-dark"}`}>{children}</p>;
 }
 
+function Arrow() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <path d="M3 8h10m-4-4 4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+// Icons ndogo za ukanda wa dhahabu (kwa mpangilio wa t.stats)
+const icon = (d: string) => (
+  <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d={d} />
+  </svg>
+);
+const factIcons = [
+  icon("M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"),
+  icon("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"),
+  icon("M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7"),
+  icon("M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"),
+];
+
 // Picha ya kila sekta kwenye carousel (01..07)
 const sectorImages: { src: string; w: number; h: number; contain?: boolean }[] = [
   { src: "/images/tesfos-book.png", w: 700, h: 415, contain: true },
@@ -28,56 +47,12 @@ const sectorImages: { src: string; w: number; h: number; contain?: boolean }[] =
   { src: "/images/sector-industry.jpg", w: 512, h: 252 },
   { src: "/images/sector-transport.jpg", w: 503, h: 244 },
   { src: "/images/hero-pipelines.jpg", w: 304, h: 380 },
-  { src: "/images/hero-moriva-energies.jpg", w: 530, h: 433 },
+  { src: "/images/hero-moriva-energies.jpg", w: 490, h: 443 },
 ];
 
 export default async function HomePage({ params }: Props) {
   const { lang, t: dict } = await loadPage(params);
   const t = dict.home;
-
-  const slides: Slide[] = [
-    {
-      label: t.hero.eyebrow,
-      title: t.hero.titleStart + t.hero.titleHighlight,
-      text: t.hero.body,
-      cta: { label: t.hero.primaryCta, href: href(lang, routes.investment) + "#enquiry" },
-      image: "/images/hero-moriva-energies.jpg",
-      imageAlt: "MORIVA",
-      imageWidth: 530,
-      imageHeight: 433,
-    },
-    {
-      label: t.who.eyebrow,
-      title: t.who.title,
-      text: t.who.body,
-      cta: { label: dict.nav.about, href: href(lang, routes.about) },
-      image: "/images/tanzanite.jpg",
-      imageAlt: t.who.imageAlt,
-      imageWidth: 800,
-      imageHeight: 811,
-    },
-    {
-      label: t.tesfos.eyebrow,
-      title: t.tesfos.title,
-      text: t.tesfos.body,
-      cta: { label: t.tesfos.cta, href: href(lang, routes.tesfos) },
-      image: "/images/tesfos-book.png",
-      imageAlt: t.tesfos.title,
-      imageWidth: 700,
-      imageHeight: 415,
-      contain: true,
-    },
-    {
-      label: t.sectors.eyebrow,
-      title: t.sectors.title,
-      text: t.sectors.subtitle,
-      cta: { label: t.sectors.cardCta, href: href(lang, routes.sectors) },
-      image: "/images/sector-industry.jpg",
-      imageAlt: t.sectors.title,
-      imageWidth: 512,
-      imageHeight: 252,
-    },
-  ];
 
   const cards: Card[] = t.sectors.items.map((s, i) => ({
     label: pad(i + 1),
@@ -92,32 +67,66 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <AnnouncementBar
-        text={t.cta.title}
-        button={t.cta.button}
-        href={href(lang, routes.contact)}
-        closeLabel={dict.common.close}
-      />
+      {/* ============ HERO: picha moja, imefunikwa na navy ya MORIVA ============ */}
+      <section className="relative isolate flex min-h-[calc(100svh-4rem-5.5rem)] items-center overflow-hidden bg-navy text-white md:min-h-[calc(100svh-4rem-4rem)]">
+        <Image
+          src="/images/hero-moriva-energies.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="hero-image -z-20 object-cover"
+        />
+        {/* Rangi ya navy juu ya picha: nzito kushoto (maandishi), nyepesi kulia (picha ionekane) */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/85 to-navy/45" aria-hidden />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/70 to-transparent" aria-hidden />
 
-      {/* ============ HERO (carousel) ============ */}
-      <HeroCarousel slides={slides} />
-
-      {/* ============ STATS ============ */}
-      <section className="border-b border-navy/10 bg-white">
-        <Wrap className="grid grid-cols-2 md:grid-cols-4">
-          {t.stats.map((s, i) => (
-            <div
-              key={s.label}
-              data-reveal="up"
-              style={delay(i * 90)}
-              className={`py-10 pr-4 ${i > 0 ? "md:border-l md:border-navy/10 md:pl-8" : ""} ${i % 2 === 1 ? "pl-4 md:pl-8" : ""}`}
-            >
-              <p className="text-2xl font-bold text-navy sm:text-3xl">
-                <CountUp value={s.value} />
-              </p>
-              <p className="mt-1 text-sm text-ink/60">{s.label}</p>
+        <Wrap className="w-full py-20">
+          <div className="hero-in max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-gold">{t.hero.eyebrow}</p>
+            <h1 className="mt-5 text-[2.5rem] font-bold leading-[1.08] sm:text-6xl lg:text-[4.2rem]">
+              {t.hero.titleStart}
+              <span className="text-gold">{t.hero.titleHighlight}</span>
+            </h1>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/85">{t.hero.body}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Link
+                href={href(lang, routes.investment) + "#enquiry"}
+                className="group inline-flex items-center gap-2 rounded-md bg-gold px-7 py-3.5 text-[15px] font-bold text-navy transition-colors hover:bg-gold-light"
+              >
+                {t.hero.primaryCta}
+                <Arrow />
+              </Link>
+              <Link
+                href={href(lang, routes.sectors)}
+                className="group inline-flex items-center gap-2 text-[15px] font-bold text-white transition-colors hover:text-gold"
+              >
+                {t.hero.secondaryCta}
+                <Arrow />
+              </Link>
             </div>
+          </div>
+        </Wrap>
+      </section>
+
+      {/* ============ UKANDA WA DHAHABU: taarifa fupi ============ */}
+      <section className="bg-gold text-navy">
+        <Wrap className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-5 lg:justify-between">
+          {t.stats.map((s, i) => (
+            <p key={s.label} className="flex items-center gap-2.5 text-[15px]">
+              <span className="text-navy/80">{factIcons[i]}</span>
+              <strong className="font-bold">
+                <CountUp value={s.value} />
+              </strong>
+              <span className="text-navy/75">{s.label}</span>
+            </p>
           ))}
+          <Link
+            href={href(lang, routes.contact)}
+            className="text-sm font-black uppercase tracking-[0.12em] underline-offset-4 hover:underline"
+          >
+            {dict.nav.contact}
+          </Link>
         </Wrap>
       </section>
 

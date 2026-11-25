@@ -156,12 +156,6 @@ html.js [data-shown].line-draw-y {
     zoom-out 2.4s var(--ease-out-expo) both 0.2s;
 }
 
-/* Mstari wa muda wa slide (HeroCarousel) */
-@keyframes progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
 /* Mpito wa ukurasa (app/[lang]/template.tsx) */
 .page-enter {
   animation: fade-in 0.6s ease both;

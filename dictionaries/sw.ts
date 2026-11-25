@@ -17,7 +17,6 @@ export const sw: Dictionary = {
     governance: "Utawala",
     contact: "Mawasiliano",
     menu: "Menyu",
-    close: "Funga",
   },
 
   footer: {
@@ -123,7 +122,6 @@ export const sw: Dictionary = {
   common: {
     previous: "Iliyotangulia",
     next: "Inayofuata",
-    close: "Funga",
     backToTop: "Rudi juu",
     inPreparation: "Katika Maandalizi",
     firstPhase: "Kipaumbele cha Awamu ya Kwanza",
