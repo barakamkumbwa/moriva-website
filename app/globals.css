@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Rangi na font za MORIVA (kutoka kwenye design ya PDF) */
+@theme {
+  --color-navy: #0b1f45;
+  --color-navy-700: #13305f;
+  --color-navy-600: #1b3d73;
+  --color-gold: #c9a227;
+  --color-gold-light: #e0be4a;
+  --color-mist: #f3f5f9;
+  --color-haze: #e8edf7;
+  --color-ink: #1c2434;
+
+  --font-sans: var(--font-lato), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+}
