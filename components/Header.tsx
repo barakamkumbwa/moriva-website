@@ -55,7 +55,7 @@ export default function Header({
 
           {/* Katikati: jina la kampuni + maelezo mafupi */}
           <Link href={href(lang)} className="text-center">
-            <p className="text-lg font-black leading-tight tracking-tight text-navy sm:text-3xl lg:text-[2.1rem]">
+            <p className="font-display text-lg font-black leading-tight tracking-tight text-navy sm:text-3xl lg:text-[2.1rem]">
               {company.name}
             </p>
             <p className="mt-1 hidden text-[11px] font-medium uppercase tracking-[0.14em] text-ink/60 sm:block lg:text-xs">

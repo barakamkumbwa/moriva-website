@@ -12,10 +12,18 @@
   --color-ink: #1c2434;
 }
 
-/* Font: Lato (inapakiwa na next/font kwenye app/[lang]/layout.tsx).
+/* Font: Lato (maandishi) + DM Sans (vichwa), zinapakiwa na next/font kwenye app/[lang]/layout.tsx.
    "inline" ni muhimu kwa Tailwind v4 pale theme inapotumia variable nyingine. */
 @theme inline {
   --font-sans: var(--font-lato), "Lato", system-ui, sans-serif;
+  --font-display: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+}
+
+/* Vichwa vyote vinatumia DM Sans */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
 html {

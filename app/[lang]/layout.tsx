@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Lato } from "next/font/google";
+import { DM_Sans, Lato } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import Header from "@/components/Header";
@@ -7,11 +7,21 @@ import Footer from "@/components/Footer";
 import RevealObserver from "@/components/RevealObserver";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 
+// Font (kutoka Google Fonts, zinahifadhiwa ndani ya project na next/font):
+//  - Lato: maandishi yote (body)
+//  - DM Sans: vichwa (h1, h2, h3) na jina la kampuni
 const lato = Lato({
   subsets: ["latin"],
-  weight: ["400", "700", "900"],
+  weight: ["100", "300", "400", "700", "900"],
   style: ["normal", "italic"],
   variable: "--font-lato",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-dm-sans",
 });
 
 // Tengeneza kurasa za /sw na /en wakati wa build. Lugha nyingine yoyote => 404.
@@ -51,7 +61,7 @@ export default async function RootLayout({
   const t = getDictionary(lang);
 
   return (
-    <html lang={lang} className={lato.variable} suppressHydrationWarning>
+    <html lang={lang} className={`${lato.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
