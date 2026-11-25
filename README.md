@@ -58,3 +58,15 @@ public/images/           # Picha (logo, tanzanite, sekta, n.k.)
 - **Company Profile PDF**: weka faili `public/downloads/moriva-company-profile-2026.pdf`.
 - **Ramani**: Contact inatumia Google Maps embed ya "Mivumoni, Wazo, Tegeta". Badilisha `mapSrc` kwenye `app/[lang]/contact/page.tsx` ukipata location sahihi.
 - **Privacy Policy, Cookie Policy, Terms, Accessibility**: kurasa hizi bado hazipo (kwenye footer ni maandishi tu).
+
+## Picha ya hero ya Home
+
+Hero ya Home inatumia picha ya Unsplash: Mlima Kilimanjaro kupitia shamba la mahindi (Moshi, Tanzania),
+na Nichika Sakurai, https://unsplash.com/photos/WMDSjqVV71c. Ina Unsplash License: bure, hata kwa matumizi ya kibiashara.
+
+Kwa sasa inapakiwa moja kwa moja kutoka `images.unsplash.com` (angalia `heroImage` kwenye `lib/site.ts`
+na `images.remotePatterns` kwenye `next.config.ts`). Ili isitegemee Unsplash:
+
+1. Pakua picha kutoka kwenye link hapo juu (kitufe cha "Download").
+2. Iweke kama `public/images/hero-kilimanjaro.jpg`.
+3. Kwenye `lib/site.ts`, badilisha `heroImage` kuwa `"/images/hero-kilimanjaro.jpg"`.

@@ -3,9 +3,30 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { getDictionary, href, isLocale } from "@/lib/i18n";
-import { routes } from "@/lib/site";
+import { heroImage, routes } from "@/lib/site";
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+function Arrow() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+      <path d="M3 8h10m-4-4 4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+// Icons ndogo za ukanda wa dhahabu (kwa mpangilio wa t.stats)
+const icon = (d: string) => (
+  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d={d} />
+  </svg>
+);
+const factIcons = [
+  icon("M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"),
+  icon("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"),
+  icon("M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7"),
+  icon("M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"),
+];
 
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -14,44 +35,69 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
   return (
     <>
-      {/* HERO */}
-      <section className="bg-navy text-white">
-        <Container className="grid items-center gap-10 py-16 md:py-24 lg:grid-cols-[1fr_auto]">
+      {/* HERO: picha moja kubwa + navy juu yake (mtindo wa TIB) */}
+      <section className="relative isolate flex min-h-[560px] items-center overflow-hidden bg-navy text-white lg:min-h-[calc(100svh-7rem-3.5rem-3.5rem)]">
+        <Image
+          src={heroImage}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-navy/70" aria-hidden />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/80 via-navy/30 to-transparent" aria-hidden />
+
+        <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
           <div className="hero-in max-w-2xl">
-            <Eyebrow>{t.hero.eyebrow}</Eyebrow>
-            <h1 className="text-4xl font-black leading-tight sm:text-5xl">
+            <h1 className="text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.6rem]">
               {t.hero.titleStart}
+              <br className="hidden sm:block" />
               <span className="text-gold">{t.hero.titleHighlight}</span>
             </h1>
-            <p className="mt-6 text-lg text-white/85">{t.hero.body}</p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <ButtonLink href={href(lang, routes.investment)}>{t.hero.primaryCta}</ButtonLink>
-              <ButtonLink href={href(lang, routes.sectors)} variant="outline">
+            <p className="mt-6 text-lg leading-relaxed text-white/90 sm:text-xl">{t.hero.body}</p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Link
+                href={href(lang, routes.investment) + "#enquiry"}
+                className="group inline-flex items-center gap-2 rounded-md bg-gold px-6 py-3 text-[15px] font-bold text-navy shadow-lg shadow-black/20 transition-colors hover:bg-gold-light"
+              >
+                {t.hero.primaryCta}
+                <Arrow />
+              </Link>
+              <Link
+                href={href(lang, routes.sectors)}
+                className="group inline-flex items-center gap-2 text-[15px] font-bold text-white transition-colors hover:text-gold"
+              >
                 {t.hero.secondaryCta}
-              </ButtonLink>
+                <Arrow />
+              </Link>
             </div>
           </div>
-          <Image
-            src="/images/logo.png"
-            alt={t.hero.logoAlt}
-            width={320}
-            height={320}
-            priority
-            className="logo-in mx-auto h-56 w-56 sm:h-72 sm:w-72 lg:h-80 lg:w-80"
-          />
-        </Container>
+        </div>
       </section>
 
-      {/* STATS BAR */}
-      <section className="bg-gold text-navy">
-        <Container className="grid grid-cols-2 gap-6 py-8 text-center md:grid-cols-4">
-          {t.stats.map((s) => (
-            <div key={s.label}>
-              <p className="text-lg font-black sm:text-xl">{s.value}</p>
-              <p className="text-sm">{s.label}</p>
-            </div>
+      {/* UKANDA WA DHAHABU: taarifa fupi, zimetenganishwa kwa mistari */}
+      <section data-no-reveal className="bg-gold text-navy">
+        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-center gap-y-3 px-4 py-4 text-[13px] sm:px-6">
+          <span className="hidden whitespace-nowrap pr-4 font-black uppercase tracking-wide 2xl:inline">MORIVA GROUP</span>
+          {t.stats.map((s, i) => (
+            <span
+              key={s.label}
+              className={`flex items-center gap-2 whitespace-nowrap border-navy/25 px-3.5 ${i === 0 ? "2xl:border-l" : "sm:border-l"}`}
+            >
+              {factIcons[i]}
+              <span>
+                <strong className="font-bold">{s.value}</strong> <span className="text-navy/75">{s.label}</span>
+              </span>
+            </span>
           ))}
-        </Container>
+          <Link
+            href={href(lang, routes.contact)}
+            className="whitespace-nowrap border-navy/25 pl-3.5 font-black sm:border-l uppercase tracking-wide underline-offset-4 hover:underline"
+          >
+            {getDictionary(lang).nav.contact}
+          </Link>
+        </div>
       </section>
 
       {/* WHO WE ARE */}

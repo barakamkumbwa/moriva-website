@@ -56,7 +56,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
       <body>
-        <Header lang={lang} nav={t.nav} />
+        <Header lang={lang} nav={t.nav} tagline={t.home.hero.eyebrow} />
         <main>{children}</main>
         <Footer lang={lang} t={t.footer} />
         <RevealObserver />

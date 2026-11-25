@@ -50,6 +50,7 @@ export default function RevealObserver() {
 
     // Ruka hero (ya kwanza) na sections zinazoonekana tayari kwenye skrini
     sections.slice(1).forEach((s) => {
+      if (s.hasAttribute("data-no-reveal")) return; // sehemu zisizohitaji animation
       if (s.getBoundingClientRect().top > fold) tag(s);
     });
 

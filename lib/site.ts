@@ -17,3 +17,10 @@ export const routes = {
   governance: "/governance",
   contact: "/contact",
 } as const;
+
+// Picha ya hero ya Home: Mlima Kilimanjaro kupitia shamba la mahindi (Moshi, Tanzania).
+// Picha na Nichika Sakurai, Unsplash (Unsplash License: bure, hata kibiashara).
+// https://unsplash.com/photos/WMDSjqVV71c
+// Ukiipakua na kuiweka public/images/hero-kilimanjaro.jpg, badilisha hapa kuwa "/images/hero-kilimanjaro.jpg".
+export const heroImage =
+  "https://images.unsplash.com/photo-1677519910517-5bfee903a814?auto=format&fit=crop&w=2400&q=80";
