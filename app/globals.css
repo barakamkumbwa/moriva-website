@@ -10,8 +10,12 @@
   --color-mist: #f3f5f9;
   --color-haze: #e8edf7;
   --color-ink: #1c2434;
+}
 
-  --font-sans: var(--font-lato), system-ui, sans-serif;
+/* Font: Lato (inapakiwa na next/font kwenye app/[lang]/layout.tsx).
+   "inline" ni muhimu kwa Tailwind v4 pale theme inapotumia variable nyingine. */
+@theme inline {
+  --font-sans: var(--font-lato), "Lato", system-ui, sans-serif;
 }
 
 html {

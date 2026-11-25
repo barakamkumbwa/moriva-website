@@ -61,12 +61,6 @@ public/images/           # Picha (logo, tanzanite, sekta, n.k.)
 
 ## Picha ya hero ya Home
 
-Hero ya Home inatumia picha ya Unsplash: Mlima Kilimanjaro kupitia shamba la mahindi (Moshi, Tanzania),
-na Nichika Sakurai, https://unsplash.com/photos/WMDSjqVV71c. Ina Unsplash License: bure, hata kwa matumizi ya kibiashara.
-
-Kwa sasa inapakiwa moja kwa moja kutoka `images.unsplash.com` (angalia `heroImage` kwenye `lib/site.ts`
-na `images.remotePatterns` kwenye `next.config.ts`). Ili isitegemee Unsplash:
-
-1. Pakua picha kutoka kwenye link hapo juu (kitufe cha "Download").
-2. Iweke kama `public/images/hero-kilimanjaro.jpg`.
-3. Kwenye `lib/site.ts`, badilisha `heroImage` kuwa `"/images/hero-kilimanjaro.jpg"`.
+Hero ya Home inatumia picha ya lori la usafirishaji (`public/images/sector-transport.jpg`), kutoka kwenye picha za MORIVA.
+Picha hii ni ndogo (upana 503px), kwa hiyo kwenye skrini kubwa inaweza kuonekana imefifia kidogo.
+Ukipata toleo kubwa zaidi (angalau 1920px upana), liweke `public/images/` na ubadilishe `heroImage` kwenye `lib/site.ts`.

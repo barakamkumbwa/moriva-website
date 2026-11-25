@@ -43,7 +43,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           fill
           priority
           sizes="100vw"
-          className="-z-20 object-cover"
+          className="-z-20 object-cover object-[75%_center]"
         />
         <div className="absolute inset-0 -z-10 bg-navy/70" aria-hidden />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/80 via-navy/30 to-transparent" aria-hidden />

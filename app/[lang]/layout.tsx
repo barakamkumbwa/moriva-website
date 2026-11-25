@@ -55,7 +55,7 @@ export default async function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
-      <body>
+      <body className={lato.className}>
         <Header lang={lang} nav={t.nav} tagline={t.home.hero.eyebrow} />
         <main>{children}</main>
         <Footer lang={lang} t={t.footer} />
