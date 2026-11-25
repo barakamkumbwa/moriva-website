@@ -121,6 +121,9 @@ export const sw: Dictionary = {
   },
 
   common: {
+    previous: "Iliyotangulia",
+    next: "Inayofuata",
+    close: "Funga",
     backToTop: "Rudi juu",
     inPreparation: "Katika Maandalizi",
     firstPhase: "Kipaumbele cha Awamu ya Kwanza",

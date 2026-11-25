@@ -105,7 +105,7 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy pt-20 text-white">
+    <section className="relative isolate overflow-hidden bg-navy text-white">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,var(--color-navy-600),transparent_60%)]" />
       <Veins className="-z-10 opacity-70" />
 

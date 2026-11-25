@@ -17,7 +17,7 @@ export default async function TesfosPage({ params }: Props) {
   return (
     <>
       {/* ============ HERO ============ */}
-      <section className="relative isolate overflow-hidden bg-navy pt-20 text-white">
+      <section className="relative isolate overflow-hidden bg-navy text-white">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_70%_at_80%_50%,var(--color-navy-600),transparent_70%)]" />
         <Veins className="-z-10 opacity-60" />
         <Container className="grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr]">
