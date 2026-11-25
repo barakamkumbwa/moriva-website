@@ -1,6 +1,6 @@
 # MORIVA GROUP LIMITED — Website
 
-Website ya MORIVA GROUP LIMITED (Next.js + Tailwind CSS), kwa lugha mbili: **Kiswahili (SW)** na **English (EN)**.
+Website ya MORIVA GROUP LIMITED (Next.js + Tailwind CSS), kwa lugha mbili: **English (EN, default)** na **Kiswahili (SW)**.
 
 ## Kuanza (local)
 
@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Fungua http://localhost:3000. Itakupeleka moja kwa moja kwenye `/sw`.
+Fungua http://localhost:3000. Itakupeleka moja kwa moja kwenye `/en` (English ndiyo default).
 
 ## Muundo wa project
 
@@ -17,16 +17,19 @@ Fungua http://localhost:3000. Itakupeleka moja kwa moja kwenye `/sw`.
 app/
   globals.css            # Rangi (navy, gold) na font
   [lang]/layout.tsx      # Layout kuu: Header + Footer, kwa kila lugha
-  [lang]/page.tsx        # Ukurasa wa Home
+  [lang]/page.tsx        # Home
+  [lang]/about|sectors|tesfos|investment|governance|contact/page.tsx
 components/
   Header.tsx             # Menyu + kitufe cha SW | EN
   Footer.tsx
-  ui.tsx                 # Container, Eyebrow, ButtonLink
+  ui.tsx                 # Container, PageHero, SectionTitle, NumberCard, CtaBand, ButtonLink...
+  MailForm.tsx           # Form za Contact na Investment (zinafungua email app kwa mailto:)
 dictionaries/
   en.ts                  # Maandishi yote ya Kiingereza
   sw.ts                  # Maandishi yote ya Kiswahili (muundo sawa na en.ts)
 lib/
-  i18n.ts                # Lugha zinazotumika + getDictionary()
+  locales.ts             # Lugha (en, sw), default = en
+  i18n.ts                # getDictionary(), loadPage(), pageMetadata()
   site.ts                # Mawasiliano ya kampuni + njia (routes) za kurasa
 public/images/           # Picha (logo, tanzanite, sekta, n.k.)
 ```
@@ -42,9 +45,16 @@ public/images/           # Picha (logo, tanzanite, sekta, n.k.)
 | Ukurasa | Njia | Hali |
 |---|---|---|
 | Home | `/` | ✅ |
-| About Us | `/about` | ⏳ |
-| Our Sectors | `/sectors` | ⏳ |
-| Projects & TESFOS | `/tesfos` | ⏳ |
-| Investment | `/investment` | ⏳ |
-| Governance | `/governance` | ⏳ |
-| Contact | `/contact` | ⏳ |
+| About Us | `/about` | ✅ |
+| Our Sectors | `/sectors` | ✅ |
+| Projects & TESFOS | `/tesfos` | ✅ |
+| Investment | `/investment` | ✅ |
+| Governance | `/governance` | ✅ |
+| Contact | `/contact` | ✅ |
+
+## Mambo ya kumalizia baadaye
+
+- **Forms** (Contact, Investment) kwa sasa zinafungua email app ya mtumiaji (`mailto:`). Kutuma moja kwa moja kunahitaji backend (mf. API route + SMTP/Resend).
+- **Company Profile PDF**: weka faili `public/downloads/moriva-company-profile-2026.pdf`.
+- **Ramani**: Contact inatumia Google Maps embed ya "Mivumoni, Wazo, Tegeta". Badilisha `mapSrc` kwenye `app/[lang]/contact/page.tsx` ukipata location sahihi.
+- **Privacy Policy, Cookie Policy, Terms, Accessibility**: kurasa hizi bado hazipo (kwenye footer ni maandishi tu).

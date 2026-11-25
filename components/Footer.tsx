@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Dictionary } from "@/dictionaries/en";
-import { href, type Locale } from "@/lib/i18n";
+import { href, type Locale } from "@/lib/locales";
 import { company, routes } from "@/lib/site";
 
 function FooterHeading({ children }: { children: React.ReactNode }) {

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import type { Dictionary } from "@/dictionaries/en";
-import { href, locales, type Locale } from "@/lib/i18n";
+import { href, locales, type Locale } from "@/lib/locales";
 import { company, routes } from "@/lib/site";
 
 type NavKey = keyof typeof routes;

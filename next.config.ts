@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Kurasa zote ziko chini ya /sw au /en. Mtu akifungua "/" anapelekwa /sw (lugha ya msingi).
+  // Kurasa zote ziko chini ya /sw au /en. Mtu akifungua "/" anapelekwa /en (English ndiyo lugha ya msingi).
   async redirects() {
-    return [{ source: "/", destination: "/sw", permanent: false }];
+    return [{ source: "/", destination: "/en", permanent: false }];
   },
 };
 
