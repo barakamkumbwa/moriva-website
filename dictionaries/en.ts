@@ -120,6 +120,7 @@ export const en = {
   },
 
   common: {
+    backToTop: "Back to top",
     inPreparation: "In Preparation",
     firstPhase: "First-Phase Priority",
     priority: "Priority",
