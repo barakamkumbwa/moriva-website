@@ -17,7 +17,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       {/* HERO */}
       <section className="bg-navy text-white">
         <Container className="grid items-center gap-10 py-16 md:py-24 lg:grid-cols-[1fr_auto]">
-          <div className="max-w-2xl">
+          <div className="hero-in max-w-2xl">
             <Eyebrow>{t.hero.eyebrow}</Eyebrow>
             <h1 className="text-4xl font-black leading-tight sm:text-5xl">
               {t.hero.titleStart}
@@ -37,7 +37,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             width={320}
             height={320}
             priority
-            className="mx-auto h-56 w-56 sm:h-72 sm:w-72 lg:h-80 lg:w-80"
+            className="logo-in mx-auto h-56 w-56 sm:h-72 sm:w-72 lg:h-80 lg:w-80"
           />
         </Container>
       </section>

@@ -47,7 +47,7 @@ export function PageHero({
 }) {
   return (
     <section className="border-b-4 border-gold bg-navy text-white">
-      <Container className="py-16 md:py-20">
+      <Container className="hero-in py-16 md:py-20">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h1 className="text-4xl font-black leading-tight sm:text-5xl">
           {titleStart}
@@ -104,7 +104,7 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 export const buttonClass = (variant: ButtonVariant = "gold") =>
-  `inline-block px-6 py-3 text-xs font-bold uppercase tracking-wider transition-colors ${variants[variant]}`;
+  `inline-block px-6 py-3 text-xs font-bold uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 ${variants[variant]}`;
 
 export function ButtonLink({
   href,

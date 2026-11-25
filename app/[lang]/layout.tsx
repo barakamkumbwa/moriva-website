@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import RevealObserver from "@/components/RevealObserver";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
 
 const lato = Lato({
@@ -34,6 +35,10 @@ export async function generateMetadata({
   };
 }
 
+// Script ndogo: inaongeza class "js" kwenye <html> kabla ya kuchora ukurasa,
+// ili animation za kuingia zifanye kazi tu pale JavaScript ipo.
+const jsFlag = `document.documentElement.classList.add('js')`;
+
 export default async function RootLayout({
   children,
   params,
@@ -46,11 +51,15 @@ export default async function RootLayout({
   const t = getDictionary(lang);
 
   return (
-    <html lang={lang} className={lato.variable}>
+    <html lang={lang} className={lato.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
+      </head>
       <body>
         <Header lang={lang} nav={t.nav} />
         <main>{children}</main>
         <Footer lang={lang} t={t.footer} />
+        <RevealObserver />
       </body>
     </html>
   );

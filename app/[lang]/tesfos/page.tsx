@@ -17,7 +17,7 @@ export default async function TesfosPage({ params }: Props) {
       {/* HERO */}
       <section className="border-b-4 border-gold bg-navy text-white">
         <Container className="grid items-center gap-10 py-16 md:py-20 lg:grid-cols-[3fr_2fr]">
-          <div>
+          <div className="hero-in">
             <Eyebrow>{p.hero.eyebrow}</Eyebrow>
             <h1 className="text-4xl font-black sm:text-5xl">{p.hero.title}</h1>
             <p className="mt-3 text-xl font-bold text-gold">{p.hero.subtitle}</p>
@@ -33,7 +33,7 @@ export default async function TesfosPage({ params }: Props) {
               </ButtonLink>
             </div>
           </div>
-          <div className="bg-white p-4">
+          <div className="logo-in bg-white p-4">
             <Image src="/images/tesfos-book.png" alt={p.hero.imageAlt} width={700} height={415} priority className="w-full" />
           </div>
         </Container>

@@ -26,9 +26,15 @@ export default function Header({ lang, nav }: { lang: Locale; nav: Dictionary["n
       key={key}
       href={href(lang, routes[key])}
       onClick={() => setOpen(false)}
-      className={`transition-colors hover:text-gold ${isActive(key) ? "text-gold" : "text-white/90"}`}
+      className={`group relative py-1 transition-colors duration-300 hover:text-gold ${isActive(key) ? "text-gold" : "text-white/90"}`}
     >
       {nav[key]}
+      <span
+        aria-hidden
+        className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left bg-gold transition-transform duration-300 ${
+          isActive(key) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+        }`}
+      />
     </Link>
   ));
 
