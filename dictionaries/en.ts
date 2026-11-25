@@ -48,7 +48,7 @@ export const en = {
       eyebrow: "Tanzanian Investment & Development Group",
       titleStart: "Building Value From ",
       titleHighlight: "Resource to Market",
-      body: "Tanzania has what the world is looking for: fertile land, valuable minerals, driven young people and growing markets. MORIVA GROUP LIMITED exists to connect this wealth with science, technology and genuine partnership, so that the nation's resources do not end up as raw materials, but become products, jobs and national pride.",
+      body: "We turn Tanzania's land, minerals and talent into products, jobs and national pride, through science, technology and genuine partnership.",
       primaryCta: "Partner With MORIVA",
       secondaryCta: "Discover Our Sectors",
       logoAlt: "MORIVA GROUP LIMITED emblem",
@@ -120,8 +120,6 @@ export const en = {
   },
 
   common: {
-    previous: "Previous",
-    next: "Next",
     backToTop: "Back to top",
     inPreparation: "In Preparation",
     firstPhase: "First-Phase Priority",

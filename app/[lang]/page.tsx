@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import CardCarousel, { type Card } from "@/components/CardCarousel";
 import CountUp from "@/components/CountUp";
 import { delay, pad } from "@/components/ui";
 import { href, loadPage } from "@/lib/i18n";
@@ -8,14 +7,55 @@ import { routes } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string }> };
 
-// Upana na nafasi ya pembeni sawa na navbar (mtindo wa NVIDIA)
+/* ------------------------------------------------------------------
+   Vipande vidogo vya ukurasa huu (mtindo mmoja kwa sehemu zote)
+   ------------------------------------------------------------------ */
+
+// Upana sawa na navbar
 function Wrap({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`mx-auto max-w-[1440px] px-5 sm:px-8 ${className}`}>{children}</div>;
 }
 
-// Lebo ndogo juu ya kichwa (kama "Agentic AI" kwenye NVIDIA)
-function Label({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
-  return <p className={`text-sm font-bold ${light ? "text-gold" : "text-gold-dark"}`}>{children}</p>;
+// Kichwa cha kila sehemu: lebo ndogo ya dhahabu + kichwa kikubwa + maelezo mafupi
+function Heading({
+  label,
+  title,
+  text,
+  light = false,
+  action,
+}: {
+  label: string;
+  title: string;
+  text?: string;
+  light?: boolean;
+  action?: React.ReactNode;
+}) {
+  return (
+    <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div className="max-w-2xl">
+        <p data-reveal="fade" className={`text-sm font-bold uppercase tracking-[0.18em] ${light ? "text-gold" : "text-gold-dark"}`}>
+          {label}
+        </p>
+        <h2
+          data-reveal="up"
+          style={delay(80)}
+          className={`mt-3 text-3xl font-bold leading-tight sm:text-[2.5rem] ${light ? "text-white" : "text-navy"}`}
+        >
+          {title}
+        </h2>
+        {text && (
+          <p data-reveal="up" style={delay(160)} className={`mt-4 text-lg ${light ? "text-white/70" : "text-ink/65"}`}>
+            {text}
+          </p>
+        )}
+      </div>
+      {action && (
+        <div data-reveal="fade" style={delay(200)} className="shrink-0">
+          {action}
+        </div>
+      )}
+    </div>
+  );
 }
 
 function Arrow() {
@@ -23,6 +63,33 @@ function Arrow() {
     <svg viewBox="0 0 16 16" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
       <path d="M3 8h10m-4-4 4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+// Kitufe kikuu (gold) na link ya maandishi
+function PrimaryButton({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="group inline-flex items-center gap-2 rounded-md bg-gold px-7 py-3.5 text-[15px] font-bold text-navy transition-colors hover:bg-gold-light"
+    >
+      {children}
+      <Arrow />
+    </Link>
+  );
+}
+
+function TextLink({ href, children, light = false }: { href: string; children: React.ReactNode; light?: boolean }) {
+  return (
+    <Link
+      href={href}
+      className={`group inline-flex items-center gap-2 text-[15px] font-bold transition-colors ${
+        light ? "text-white hover:text-gold" : "text-navy hover:text-gold-dark"
+      }`}
+    >
+      {children}
+      <Arrow />
+    </Link>
   );
 }
 
@@ -39,7 +106,7 @@ const factIcons = [
   icon("M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"),
 ];
 
-// Picha ya kila sekta kwenye carousel (01..07)
+// Picha ya kila sekta (01..07). contain = picha isikatwe (TESFOS book)
 const sectorImages: { src: string; w: number; h: number; contain?: boolean }[] = [
   { src: "/images/tesfos-book.png", w: 700, h: 415, contain: true },
   { src: "/images/sector-minerals.jpg", w: 504, h: 282 },
@@ -54,30 +121,11 @@ export default async function HomePage({ params }: Props) {
   const { lang, t: dict } = await loadPage(params);
   const t = dict.home;
 
-  const cards: Card[] = t.sectors.items.map((s, i) => ({
-    label: pad(i + 1),
-    title: s.title,
-    text: s.text,
-    href: href(lang, routes.sectors) + `#sector-${i + 1}`,
-    image: sectorImages[i].src,
-    imageWidth: sectorImages[i].w,
-    imageHeight: sectorImages[i].h,
-    contain: sectorImages[i].contain,
-  }));
-
   return (
     <>
       {/* ============ HERO: picha moja, imefunikwa na navy ya MORIVA ============ */}
       <section className="relative isolate flex min-h-[calc(100svh-4rem-5.5rem)] items-center overflow-hidden bg-navy text-white md:min-h-[calc(100svh-4rem-4rem)]">
-        <Image
-          src="/images/hero-moriva-energies.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="hero-image -z-20 object-cover"
-        />
-        {/* Rangi ya navy juu ya picha: nzito kushoto (maandishi), nyepesi kulia (picha ionekane) */}
+        <Image src="/images/hero-moriva-energies.jpg" alt="" fill priority sizes="100vw" className="hero-image -z-20 object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/85 to-navy/45" aria-hidden />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-navy/70 to-transparent" aria-hidden />
 
@@ -88,189 +136,224 @@ export default async function HomePage({ params }: Props) {
               {t.hero.titleStart}
               <span className="text-gold">{t.hero.titleHighlight}</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/85">{t.hero.body}</p>
+            <p className="mt-7 max-w-lg text-lg leading-relaxed text-white/85 sm:text-xl">{t.hero.body}</p>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link
-                href={href(lang, routes.investment) + "#enquiry"}
-                className="group inline-flex items-center gap-2 rounded-md bg-gold px-7 py-3.5 text-[15px] font-bold text-navy transition-colors hover:bg-gold-light"
-              >
-                {t.hero.primaryCta}
-                <Arrow />
-              </Link>
-              <Link
-                href={href(lang, routes.sectors)}
-                className="group inline-flex items-center gap-2 text-[15px] font-bold text-white transition-colors hover:text-gold"
-              >
+              <PrimaryButton href={href(lang, routes.investment) + "#enquiry"}>{t.hero.primaryCta}</PrimaryButton>
+              <TextLink href={href(lang, routes.sectors)} light>
                 {t.hero.secondaryCta}
-                <Arrow />
-              </Link>
+              </TextLink>
             </div>
           </div>
         </Wrap>
       </section>
 
-      {/* ============ UKANDA WA DHAHABU: taarifa fupi ============ */}
+      {/* ============ UKANDA WA DHAHABU ============ */}
       <section className="bg-gold text-navy">
-        <Wrap className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 py-5 lg:justify-between">
+        <Wrap className="grid grid-cols-2 gap-x-6 gap-y-5 py-6 lg:flex lg:items-center lg:justify-between lg:py-5">
           {t.stats.map((s, i) => (
-            <p key={s.label} className="flex items-center gap-2.5 text-[15px]">
-              <span className="text-navy/80">{factIcons[i]}</span>
-              <strong className="font-bold">
-                <CountUp value={s.value} />
-              </strong>
-              <span className="text-navy/75">{s.label}</span>
-            </p>
+            <div key={s.label} className="flex items-start gap-2.5 text-[15px] lg:items-center">
+              <span className="mt-0.5 text-navy/80 lg:mt-0">{factIcons[i]}</span>
+              <p className="flex flex-col lg:flex-row lg:items-center lg:gap-2.5">
+                <strong className="font-bold">
+                  <CountUp value={s.value} />
+                </strong>
+                <span className="text-sm text-navy/75 lg:text-[15px]">{s.label}</span>
+              </p>
+            </div>
           ))}
           <Link
             href={href(lang, routes.contact)}
-            className="text-sm font-black uppercase tracking-[0.12em] underline-offset-4 hover:underline"
+            className="col-span-2 text-sm font-black uppercase tracking-[0.12em] underline-offset-4 hover:underline"
           >
             {dict.nav.contact}
           </Link>
         </Wrap>
       </section>
 
-      {/* ============ SECTORS (cards carousel) ============ */}
-      <section className="bg-mist py-20">
+      {/* ============ SEKTA: gridi ya kadi 8 (7 + kadi ya kuchunguza) ============ */}
+      <section className="bg-white py-24">
         <Wrap>
-          <CardCarousel
-            title={t.sectors.eyebrow}
-            subtitle={t.sectors.subtitle}
-            cards={cards}
-            labels={{ previous: dict.common.previous, next: dict.common.next }}
-            more={{
-              title: t.sectors.cardTitle,
-              text: t.sectors.cardText,
-              cta: t.sectors.cardCta,
-              href: href(lang, routes.sectors),
-            }}
+          <Heading
+            label={t.sectors.eyebrow}
+            title={t.sectors.title}
+            text={t.sectors.subtitle}
+            action={<TextLink href={href(lang, routes.sectors)}>{t.sectors.cardCta}</TextLink>}
           />
+          <div data-stagger className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {t.sectors.items.map((s, i) => {
+              const img = sectorImages[i];
+              return (
+                <Link
+                  key={s.title}
+                  href={href(lang, routes.sectors) + `#sector-${i + 1}`}
+                  className="group flex flex-col overflow-hidden rounded-xl border border-navy/10 bg-white hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_24px_48px_-24px_rgb(11_31_69/0.35)]"
+                >
+                  <div className={`relative aspect-[16/10] overflow-hidden ${img.contain ? "bg-navy" : "bg-mist"}`}>
+                    <Image
+                      src={img.src}
+                      alt={s.title}
+                      width={img.w}
+                      height={img.h}
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      className={`h-full w-full transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-105 ${
+                        img.contain ? "object-contain p-5" : "object-cover"
+                      }`}
+                    />
+                    <span className="absolute left-3 top-3 rounded-md bg-white/95 px-2 py-0.5 text-xs font-bold text-navy">{pad(i + 1)}</span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-3.5 sm:p-5">
+                    <h3 className="text-sm font-bold leading-snug text-navy sm:text-[17px]">{s.title}</h3>
+                    <p className="mt-2 line-clamp-2 hidden text-sm leading-relaxed text-ink/65 sm:block">{s.text}</p>
+                  </div>
+                </Link>
+              );
+            })}
+            {/* Kadi ya mwisho: chunguza sekta zote */}
+            <Link
+              href={href(lang, routes.sectors)}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-xl bg-navy p-5 text-white hover:-translate-y-1 sm:p-7"
+            >
+              <span className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold/15 transition-transform duration-700 group-hover:scale-150" aria-hidden />
+              <div className="relative">
+                <h3 className="text-lg font-bold sm:text-2xl">{t.sectors.cardTitle}</h3>
+                <p className="mt-3 hidden text-white/70 sm:block">{t.sectors.cardText}</p>
+              </div>
+              <span className="relative mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold sm:mt-8 sm:text-base">
+                {t.sectors.cardCta}
+                <Arrow />
+              </span>
+            </Link>
+          </div>
         </Wrap>
       </section>
 
-      {/* ============ VALUE ADDITION (feature) ============ */}
-      <section className="bg-white py-20 md:py-28">
+      {/* ============ THAMANI IBAKI NYUMBANI (picha + maandishi) ============ */}
+      <section className="bg-mist py-24">
         <Wrap className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <div data-reveal="clip" className="relative aspect-[4/3] overflow-hidden bg-mist">
+          <div data-reveal="clip" className="relative aspect-[4/3] overflow-hidden rounded-2xl">
             <Image src="/images/hero-silos.jpg" alt={t.who.subtitle} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
           </div>
           <div>
-            <div data-reveal="fade">
-              <Label>{t.who.eyebrow}</Label>
-            </div>
-            <h2 data-reveal="up" style={delay(80)} className="mt-3 text-3xl font-bold leading-tight text-navy sm:text-[2.6rem]">
+            <p data-reveal="fade" className="text-sm font-bold uppercase tracking-[0.18em] text-gold-dark">
+              {t.who.eyebrow}
+            </p>
+            <h2 data-reveal="up" style={delay(80)} className="mt-3 text-3xl font-bold leading-tight text-navy sm:text-[2.5rem]">
               {t.who.subtitle}
             </h2>
-            <p data-reveal="up" style={delay(160)} className="mt-6 text-lg leading-relaxed text-ink/75">
+            <p data-reveal="up" style={delay(160)} className="mt-6 text-lg leading-relaxed text-ink/70">
               {t.who.body2Start}
               <strong className="text-navy">{t.who.body2Strong}</strong>
               {t.who.body2End}
             </p>
             <div data-reveal="up" style={delay(240)} className="mt-8">
-              <Link
-                href={href(lang, routes.about)}
-                className="group inline-flex items-center gap-2 text-[15px] font-bold text-navy"
-              >
-                <span className="border-b-2 border-gold pb-0.5">{dict.nav.about}</span>
-                <svg viewBox="0 0 16 16" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                  <path d="M3 8h10m-4-4 4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </Link>
+              <TextLink href={href(lang, routes.about)}>{dict.nav.about}</TextLink>
             </div>
           </div>
         </Wrap>
       </section>
 
-      {/* ============ VALUE JOURNEY ============ */}
-      <section className="border-t border-navy/10 bg-white py-20 md:py-24">
+      {/* ============ SAFARI YA THAMANI (hatua 5) ============ */}
+      <section className="bg-navy py-24 text-white">
         <Wrap>
-          <div data-reveal="fade">
-            <Label>{t.journey.eyebrow}</Label>
-          </div>
-          <h2 data-reveal="up" style={delay(80)} className="mt-3 text-3xl font-bold text-navy sm:text-4xl">
-            {t.journey.title}
-          </h2>
-          <ol data-observe className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+          <Heading label={t.journey.eyebrow} title={t.journey.title} light />
+          <ol data-observe className="relative grid gap-10 md:grid-cols-5 md:gap-6">
+            {/* Mstari unaounganisha hatua (unajichora) */}
+            <span className="line-draw absolute left-6 right-6 top-6 hidden h-px bg-gold/60 md:block" aria-hidden />
             {t.journey.steps.map((s, i) => (
-              <li key={s.title}>
-                {/* Mstari unajaa kwa zamu, kama vichupo vya hero */}
-                <span className="relative block h-[3px] overflow-hidden bg-navy/10">
-                  <span className="line-draw absolute inset-0 bg-gold" style={delay(200 + i * 250)} />
+              <li key={s.title} data-reveal="up" style={delay(250 + i * 150)} className="relative flex gap-5 md:block">
+                <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold bg-navy text-lg font-bold text-gold">
+                  {i + 1}
                 </span>
-                <p className="mt-5 text-sm font-bold text-gold-dark">{pad(i + 1)}</p>
-                <h3 className="mt-1.5 text-lg font-bold leading-snug text-navy">{s.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink/70">{s.text}</p>
+                <div>
+                  <h3 className="text-lg font-bold md:mt-6">{s.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-white/65">{s.text}</p>
+                </div>
               </li>
             ))}
           </ol>
         </Wrap>
       </section>
 
-      {/* ============ TESFOS (dark feature) ============ */}
-      <section className="overflow-hidden bg-navy text-white">
-        <Wrap className="grid items-center gap-12 py-20 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div>
-            <div data-reveal="fade">
-              <Label light>{t.tesfos.eyebrow}</Label>
+      {/* ============ TESFOS ============ */}
+      <section className="bg-white py-24">
+        <Wrap>
+          <div className="grid items-center gap-10 overflow-hidden rounded-2xl border border-navy/10 bg-mist lg:grid-cols-2">
+            <div className="p-8 sm:p-12 lg:p-16">
+              <p data-reveal="fade" className="text-sm font-bold uppercase tracking-[0.18em] text-gold-dark">
+                {t.tesfos.eyebrow}
+              </p>
+              <h2 data-reveal="up" style={delay(80)} className="mt-3 text-3xl font-bold text-navy sm:text-[2.5rem]">
+                {t.tesfos.title}
+              </h2>
+              <p data-reveal="up" style={delay(140)} className="mt-4 flex flex-wrap items-center gap-3">
+                <span className="rounded-md bg-gold px-2.5 py-0.5 text-xs font-bold text-navy">{t.tesfos.badge}</span>
+                <span className="italic text-ink/60">{t.tesfos.tagline}</span>
+              </p>
+              <p data-reveal="up" style={delay(200)} className="mt-6 text-lg leading-relaxed text-ink/70">
+                {t.tesfos.body}
+              </p>
+              <div data-reveal="up" style={delay(260)} className="mt-8">
+                <PrimaryButton href={href(lang, routes.tesfos)}>{t.tesfos.cta}</PrimaryButton>
+              </div>
             </div>
-            <h2 data-reveal="up" style={delay(80)} className="mt-3 text-3xl font-bold sm:text-[2.6rem]">
-              {t.tesfos.title}
-            </h2>
-            <p data-reveal="up" style={delay(140)} className="mt-3 flex flex-wrap items-center gap-3">
-              <span className="rounded-sm bg-gold px-2 py-0.5 text-xs font-bold text-navy">{t.tesfos.badge}</span>
-              <span className="italic text-white/70">{t.tesfos.tagline}</span>
-            </p>
-            <p data-reveal="up" style={delay(200)} className="mt-6 text-lg leading-relaxed text-white/75">
-              {t.tesfos.body}
-            </p>
-            <div data-reveal="up" style={delay(260)} className="mt-8">
-              <Link
-                href={href(lang, routes.tesfos)}
-                className="inline-flex items-center gap-2 rounded-sm bg-gold px-6 py-3 text-[15px] font-bold text-navy transition-colors hover:bg-gold-light"
-              >
-                {t.tesfos.cta}
-                <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                  <path d="M3 8h10m-4-4 4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </Link>
+            <div className="relative flex h-full min-h-72 items-center justify-center bg-navy p-10">
+              <div className="absolute inset-16 rounded-full bg-gold/20 blur-3xl" aria-hidden />
+              <div data-reveal="scale" className="relative w-full max-w-lg">
+                <Image
+                  src="/images/tesfos-book.png"
+                  alt={t.tesfos.title}
+                  width={700}
+                  height={415}
+                  className="float-slow w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.5)]"
+                />
+              </div>
             </div>
-          </div>
-          <div data-reveal="scale" className="relative">
-            <div className="absolute inset-10 rounded-full bg-gold/20 blur-3xl" aria-hidden />
-            <Image
-              src="/images/tesfos-book.png"
-              alt={t.tesfos.title}
-              width={700}
-              height={415}
-              className="float-slow relative w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.5)]"
-            />
           </div>
         </Wrap>
       </section>
 
-      {/* ============ QUOTE ============ */}
-      <section className="bg-mist py-20 md:py-24">
-        <Wrap className="grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-16">
-          <div data-reveal="scale" className="mx-auto w-48 md:w-64">
-            <Image
-              src="/images/john-gunga.jpg"
-              alt={t.quote.name}
-              width={293}
-              height={293}
-              className="aspect-square w-full object-cover"
-            />
-          </div>
-          <figure>
-            <blockquote data-reveal="up" className="text-2xl font-bold leading-snug text-navy sm:text-[2.1rem]">
+      {/* ============ NUKUU YA MKURUGENZI ============ */}
+      <section className="bg-white pb-24">
+        <Wrap>
+          <figure className="mx-auto max-w-4xl text-center">
+            <blockquote data-reveal="up" className="text-2xl font-bold leading-snug text-navy sm:text-[2.2rem]">
               <span className="text-gold">“</span>
               {t.quote.text}
               <span className="text-gold">”</span>
             </blockquote>
-            <figcaption data-reveal="up" style={delay(150)} className="mt-6 border-l-[3px] border-gold pl-4">
-              <strong className="block text-navy">{t.quote.name}</strong>
-              <span className="text-sm text-ink/65">{t.quote.role}</span>
+            <figcaption data-reveal="up" style={delay(150)} className="mt-8 flex items-center justify-center gap-4">
+              <Image
+                src="/images/john-gunga.jpg"
+                alt={t.quote.name}
+                width={56}
+                height={56}
+                className="h-14 w-14 rounded-full object-cover ring-2 ring-gold"
+              />
+              <span className="text-left">
+                <strong className="block text-navy">{t.quote.name}</strong>
+                <span className="text-sm text-ink/60">{t.quote.role}</span>
+              </span>
             </figcaption>
           </figure>
+        </Wrap>
+      </section>
+
+      {/* ============ WITO WA MWISHO ============ */}
+      <section className="bg-gold">
+        <Wrap className="flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center">
+          <div data-reveal="left">
+            <h2 className="text-2xl font-bold text-navy sm:text-3xl">{t.cta.title}</h2>
+            <p className="mt-2 text-navy/75">{t.cta.text}</p>
+          </div>
+          <div data-reveal="right" style={delay(120)}>
+            <Link
+              href={href(lang, routes.contact)}
+              className="group inline-flex items-center gap-2 rounded-md bg-navy px-7 py-3.5 text-[15px] font-bold text-white transition-colors hover:bg-navy-700"
+            >
+              {t.cta.button}
+              <Arrow />
+            </Link>
+          </div>
         </Wrap>
       </section>
     </>
