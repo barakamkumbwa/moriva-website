@@ -16,6 +16,7 @@ export const en = {
     governance: "Governance",
     contact: "Contact",
     menu: "Menu",
+    close: "Close",
   },
 
   footer: {

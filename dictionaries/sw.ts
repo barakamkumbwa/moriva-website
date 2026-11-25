@@ -17,6 +17,7 @@ export const sw: Dictionary = {
     governance: "Utawala",
     contact: "Mawasiliano",
     menu: "Menyu",
+    close: "Funga",
   },
 
   footer: {
