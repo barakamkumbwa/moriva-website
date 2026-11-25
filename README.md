@@ -22,12 +22,7 @@ app/
 components/
   Header.tsx             # Menyu + kitufe cha SW | EN
   Footer.tsx
-  ui.tsx                 # Container, Section, PageHero, SectionTitle, NumberCard, CtaBand, ButtonLink...
-  Veins.tsx              # "Mishipa ya dhahabu" (SVG) inayojichora kwenye hero
-  RevealObserver.tsx     # Animation za kuingia unapo-scroll (data-reveal / data-stagger)
-  CountUp.tsx            # Namba zinazohesabu (stats)
-  Accordion.tsx          # FAQ
-  BackToTop.tsx
+  ui.tsx                 # Container, PageHero, SectionTitle, NumberCard, CtaBand, ButtonLink...
   MailForm.tsx           # Form za Contact na Investment (zinafungua email app kwa mailto:)
 dictionaries/
   en.ts                  # Maandishi yote ya Kiingereza
@@ -38,14 +33,6 @@ lib/
   site.ts                # Mawasiliano ya kampuni + njia (routes) za kurasa
 public/images/           # Picha (logo, tanzanite, sekta, n.k.)
 ```
-
-## Animation (bila package ya ziada)
-
-- **Kuingia unapo-scroll:** ongeza `data-reveal="up|left|right|scale|clip|fade"` kwenye element yoyote. Kuchelewesha: `style={delay(150)}`.
-- **Kwa mpangilio (stagger):** weka `data-stagger` kwenye mzazi, na watoto wataingia mmoja baada ya mwingine.
-- **Mistari inayojichora:** `line-draw` (mlalo) / `line-draw-y` (wima) ndani ya element yenye `data-observe`.
-- **Hero:** class `hero-in` (watoto wanaingia kwa mpangilio ukurasa unapofunguka).
-- CSS yote iko kwenye `app/globals.css`. Watumiaji waliozima animation (prefers-reduced-motion) hawaoni animation.
 
 ## Lugha
 

@@ -49,7 +49,7 @@ export const sw: Dictionary = {
       eyebrow: "Kampuni ya Kitanzania ya Uwekezaji na Maendeleo",
       titleStart: "Tunajenga Thamani Kutoka ",
       titleHighlight: "Rasilimali Hadi Sokoni",
-      body: "Tunageuza ardhi, madini na vipaji vya Tanzania kuwa bidhaa, ajira na fahari ya taifa, kupitia sayansi, teknolojia na ubia wa kweli.",
+      body: "Tanzania ina kile ambacho dunia inakitafuta: ardhi yenye rutuba, madini ya thamani, vijana wenye ari na masoko yanayokua. MORIVA GROUP LIMITED ipo kuunganisha utajiri huu na sayansi, teknolojia na ubia wa kweli, ili rasilimali za taifa zisiishie kuwa malighafi, bali ziwe bidhaa, ajira na fahari ya taifa.",
       primaryCta: "Shirikiana na MORIVA",
       secondaryCta: "Gundua Sekta Zetu",
       logoAlt: "Nembo ya MORIVA GROUP LIMITED",
@@ -121,7 +121,6 @@ export const sw: Dictionary = {
   },
 
   common: {
-    backToTop: "Rudi juu",
     inPreparation: "Katika Maandalizi",
     firstPhase: "Kipaumbele cha Awamu ya Kwanza",
     priority: "Kipaumbele",

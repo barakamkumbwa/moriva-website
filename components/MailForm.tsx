@@ -46,26 +46,23 @@ export default function MailForm({
     setSent(true);
   }
 
-  const labelCls = `block text-[11px] font-black uppercase tracking-[0.18em] transition-colors duration-300 ${
-    dark ? "text-white/60 group-focus-within:text-gold" : "text-navy/55 group-focus-within:text-gold-dark"
-  }`;
-  const input = `mt-2 w-full border-0 bg-transparent pb-2 text-[15px] outline-none placeholder:text-transparent ${
-    dark ? "text-white [&>option]:text-ink" : "text-ink"
-  }`;
+  const box = `block border p-3 ${dark ? "border-white/20 bg-white" : "border-navy/20 bg-white"}`;
+  const labelCls = "block text-xs font-bold text-navy";
+  const input = "mt-1 w-full bg-transparent text-sm text-ink outline-none";
 
   return (
     <form onSubmit={submit}>
-      <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+      <div className="grid gap-px sm:grid-cols-2">
         {fields.map((f) => (
-          <label key={f.name} className={`group relative block ${f.full || f.type === "textarea" ? "sm:col-span-2" : ""}`}>
+          <label key={f.name} className={`${box} ${f.full || f.type === "textarea" ? "sm:col-span-2" : ""}`}>
             <span className={labelCls}>
               {f.label}
               {f.required && <span className="text-gold"> *</span>}
             </span>
             {f.type === "textarea" ? (
-              <textarea name={f.name} required={f.required} rows={4} className={`${input} resize-none`} />
+              <textarea name={f.name} required={f.required} rows={4} className={input} />
             ) : f.type === "select" ? (
-              <select name={f.name} required={f.required} defaultValue="" className={`${input} cursor-pointer`}>
+              <select name={f.name} required={f.required} defaultValue="" className={input}>
                 <option value="" disabled>
                   {selectPlaceholder}
                 </option>
@@ -76,42 +73,25 @@ export default function MailForm({
             ) : (
               <input name={f.name} type={f.type ?? "text"} required={f.required} className={input} />
             )}
-            {/* Mstari wa chini: kijivu, na wa dhahabu unaojaa ukiwa ndani ya sehemu */}
-            <span className={`absolute inset-x-0 bottom-0 h-px ${dark ? "bg-white/25" : "bg-navy/20"}`} aria-hidden />
-            <span
-              className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gold transition-transform duration-500 ease-[var(--ease-out-expo)] group-focus-within:scale-x-100"
-              aria-hidden
-            />
           </label>
         ))}
       </div>
 
       {consentLabel && (
-        <label className={`mt-7 flex cursor-pointer items-center gap-3 text-sm ${dark ? "text-white/85" : "text-ink/80"}`}>
-          <input type="checkbox" required className="h-4 w-4 cursor-pointer accent-[var(--color-gold)]" />
+        <label className={`mt-4 flex items-center gap-2 text-sm ${dark ? "text-white/90" : ""}`}>
+          <input type="checkbox" required className="h-4 w-4 accent-[var(--color-gold)]" />
           {consentLabel}
         </label>
       )}
 
       <button
         type="submit"
-        className="group relative mt-8 inline-flex overflow-hidden bg-gold px-8 py-4 text-xs font-black uppercase tracking-[0.14em] text-navy transition-transform active:scale-[0.98]"
+        className="mt-5 bg-gold px-6 py-3 text-xs font-bold uppercase tracking-wider text-navy transition-colors hover:bg-gold-light"
       >
-        <span
-          aria-hidden
-          className="absolute inset-0 origin-left scale-x-0 bg-gold-light transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
-        />
-        <span className="relative">{submitLabel}</span>
+        {submitLabel}
       </button>
 
-      <p
-        className={`mt-4 text-xs transition-colors duration-500 ${
-          sent ? "font-bold text-gold" : dark ? "text-white/50" : "text-ink/50"
-        }`}
-        aria-live="polite"
-      >
-        {sent ? `✓ ${note}` : note}
-      </p>
+      <p className={`mt-3 text-xs ${dark ? "text-white/60" : "text-ink/60"}`}>{sent ? `✓ ${note}` : note}</p>
     </form>
   );
 }
