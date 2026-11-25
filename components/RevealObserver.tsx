@@ -19,13 +19,15 @@ function tag(section: HTMLElement) {
   const grids = Array.from(section.querySelectorAll<HTMLElement>(".grid")).filter(
     (g) => g.children.length >= 3 && !g.closest("form"),
   );
-  grids.forEach((g) => g.setAttribute("data-stagger", ""));
+  grids.forEach((g) => {
+    if (!g.hasAttribute("data-stagger")) g.setAttribute("data-stagger", "");
+  });
 
   // Vipande vikuu vya section (kichwa, maandishi, picha, form...)
   if (container.hasAttribute("data-stagger")) return;
   Array.from(container.children).forEach((child, i) => {
     const el = child as HTMLElement;
-    if (el.hasAttribute("data-stagger")) return;
+    if (el.hasAttribute("data-stagger") || el.hasAttribute("data-reveal")) return;
     el.setAttribute("data-reveal", "up");
     el.style.setProperty("--d", `${Math.min(i, 4) * 110}ms`);
   });
@@ -35,7 +37,11 @@ export default function RevealObserver() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Waliozima animation: onyesha kila kitu mara moja
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll("[data-reveal], [data-stagger]").forEach((el) => el.setAttribute("data-shown", ""));
+      return;
+    }
 
     const fold = window.innerHeight * 0.92;
     const sections = Array.from(document.querySelectorAll<HTMLElement>("main section")).filter(

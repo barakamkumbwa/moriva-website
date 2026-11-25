@@ -29,10 +29,12 @@ export default async function SectorsPage({ params }: Props) {
       {s.items.map((item, i) => {
         const v = visuals[i];
         const reverse = i % 2 === 1; // picha kushoto kwa sekta za namba shufwa
+        // Animation: sekta zinapishana - 01 inaingia kutoka kushoto, 02 kutoka kulia, n.k.
+        const from = i % 2 === 0 ? "left" : "right";
         return (
           <section key={item.title} id={`sector-${i + 1}`} className={`scroll-mt-20 ${i % 2 ? "bg-mist" : ""}`}>
             <Container className="grid items-center gap-10 py-16 lg:grid-cols-[3fr_2fr]">
-              <div className={reverse ? "lg:order-2" : ""}>
+              <div data-reveal={from} className={reverse ? "lg:order-2" : ""}>
                 <h2 className="text-2xl font-black text-navy">
                   <span className="mr-2 text-gold">{pad(i + 1)}</span>
                   {item.title}
@@ -47,16 +49,19 @@ export default async function SectorsPage({ params }: Props) {
                 <p className="mt-4 text-sm font-bold text-navy">{item.tags.join("  •  ")}</p>
               </div>
 
-              <figure className={reverse ? "lg:order-1" : ""}>
+              <figure data-reveal={from} style={{ "--d": "180ms" } as React.CSSProperties} className={reverse ? "lg:order-1" : ""}>
                 {v ? (
                   <>
-                    <Image
-                      src={v.src}
-                      alt={item.title}
-                      width={v.w}
-                      height={v.h}
-                      className={`mx-auto w-full ${v.illustrative ? "shadow-md" : "max-w-xs"}`}
-                    />
+                    {/* Hover: picha inakuza kidogo ndani ya fremu yake */}
+                    <div className={`group overflow-hidden ${v.illustrative ? "shadow-md" : "mx-auto max-w-xs"}`}>
+                      <Image
+                        src={v.src}
+                        alt={item.title}
+                        width={v.w}
+                        height={v.h}
+                        className="mx-auto w-full transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-105"
+                      />
+                    </div>
                     {v.illustrative && (
                       <figcaption className="mt-2 text-center text-xs italic text-ink/60">
                         {t.common.illustrative}
@@ -64,8 +69,8 @@ export default async function SectorsPage({ params }: Props) {
                     )}
                   </>
                 ) : (
-                  <div className="flex aspect-[4/3] items-center justify-center bg-navy">
-                    <span className="text-8xl font-black text-gold">{pad(i + 1)}</span>
+                  <div className="group flex aspect-[4/3] items-center justify-center bg-navy">
+                    <span className="text-8xl font-black text-gold transition-transform duration-500 group-hover:scale-110">{pad(i + 1)}</span>
                   </div>
                 )}
               </figure>

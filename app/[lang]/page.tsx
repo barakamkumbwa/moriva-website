@@ -88,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           <h2 className="text-3xl font-black text-navy sm:text-4xl">{t.sectors.title}</h2>
           <p className="mt-3">{t.sectors.subtitle}</p>
 
-          <div className="mt-10 grid border-l border-t border-navy/15 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-hover="line-top" data-stagger="alt" className="mt-10 grid border-l border-t border-navy/15 sm:grid-cols-2 lg:grid-cols-4">
             {t.sectors.items.map((s, i) => (
               <div key={s.title} className="border-b border-r border-navy/15 bg-white p-6">
                 <p className="text-3xl font-black text-gold">{pad(i + 1)}</p>
@@ -115,7 +115,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         <Container className="py-20">
           <Eyebrow>{t.journey.eyebrow}</Eyebrow>
           <h2 className="text-3xl font-black sm:text-4xl">{t.journey.title}</h2>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <ol data-hover="glow" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {t.journey.steps.map((s, i) => (
               <li key={s.title} className="bg-navy-700 p-6">
                 <p className="text-3xl font-black text-gold">{i + 1}</p>

@@ -43,7 +43,7 @@ export default async function TesfosPage({ params }: Props) {
       <section>
         <Container className="py-20">
           <SectionTitle eyebrow={p.records.eyebrow} title={p.records.title} />
-          <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+          <div data-hover="underline" className="grid gap-px sm:grid-cols-2 lg:grid-cols-3">
             {p.records.items.map((r, i) => (
               <NumberCard key={r.title} number={pad(i + 1)} title={r.title} text={r.text} />
             ))}
@@ -55,7 +55,7 @@ export default async function TesfosPage({ params }: Props) {
       <section className="bg-navy text-white">
         <Container className="py-20">
           <SectionTitle eyebrow={p.features.eyebrow} title={p.features.title} dark />
-          <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-5">
+          <div data-hover="line-top" className="grid gap-px sm:grid-cols-2 lg:grid-cols-5">
             {p.features.items.map((f) => (
               <div key={f.title} className="bg-navy-700 p-5">
                 <h3 className="font-bold">{f.title}</h3>
@@ -73,7 +73,7 @@ export default async function TesfosPage({ params }: Props) {
       <section className="bg-mist">
         <Container className="py-20">
           <SectionTitle eyebrow={p.priorities.eyebrow} title={p.priorities.title} />
-          <div className="grid gap-px md:grid-cols-3">
+          <div data-hover="lift" className="grid gap-px md:grid-cols-3">
             {p.priorities.items.map((item) => (
               <div key={item.title} className="bg-white p-6">
                 <h3 className="font-bold text-navy">{item.title}</h3>
@@ -91,7 +91,7 @@ export default async function TesfosPage({ params }: Props) {
       <section className="bg-navy text-white">
         <Container className="py-20">
           <SectionTitle eyebrow={p.roadmap.eyebrow} title={p.roadmap.title} dark />
-          <div className="grid gap-4 md:grid-cols-3">
+          <div data-hover="glow" className="grid gap-4 md:grid-cols-3">
             {p.roadmap.phases.map((ph) => (
               <div key={ph.phase} className="border-t-4 border-gold bg-navy-700 p-6">
                 <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold">{ph.phase}</p>

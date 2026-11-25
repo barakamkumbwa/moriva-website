@@ -131,7 +131,7 @@ export default async function ContactPage({ params }: Props) {
       <section className="bg-mist">
         <Container className="py-20">
           <SectionTitle eyebrow={c.faq.eyebrow} title={c.faq.title} />
-          <div className="grid gap-px md:grid-cols-2">
+          <div data-hover="line-left" className="grid gap-px md:grid-cols-2">
             {c.faq.items.map((item) => (
               <div key={item.q} className="bg-white p-6">
                 <h3 className="font-bold text-navy">{item.q}</h3>

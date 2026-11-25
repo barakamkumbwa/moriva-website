@@ -63,7 +63,7 @@ export default async function AboutPage({ params }: Props) {
       <section>
         <Container className="py-20">
           <SectionTitle eyebrow={a.values.eyebrow} title={a.values.title} />
-          <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-4">
+          <div data-hover="line-left" className="grid gap-px sm:grid-cols-2 lg:grid-cols-4">
             {a.values.items.map((v, i) => (
               <NumberCard key={v.title} number={pad(i + 1)} title={v.title} text={v.text} />
             ))}
@@ -94,7 +94,7 @@ export default async function AboutPage({ params }: Props) {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-px md:grid-cols-2">
+          <div data-hover="lift" className="mt-8 grid gap-px md:grid-cols-2">
             {a.leadership.others.map((p) => (
               <div key={p.name} className="bg-white p-6">
                 <h3 className="text-lg font-black text-navy">{p.name}</h3>
@@ -110,7 +110,7 @@ export default async function AboutPage({ params }: Props) {
       <section className="bg-navy text-white">
         <Container className="py-20">
           <SectionTitle eyebrow={a.info.eyebrow} title={a.info.title} dark />
-          <dl className="grid gap-px sm:grid-cols-2 lg:grid-cols-4">
+          <dl data-hover="glow" className="grid gap-px sm:grid-cols-2 lg:grid-cols-4">
             {a.info.items.map((item) => (
               <div key={item.label} className="bg-navy-700 p-5">
                 <dt className="text-[11px] font-bold uppercase tracking-[0.25em] text-gold">{item.label}</dt>

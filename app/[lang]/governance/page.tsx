@@ -31,7 +31,7 @@ export default async function GovernancePage({ params }: Props) {
                 <span className="py-1 text-gold">▼</span>
               </div>
             ))}
-            <div className="grid w-full gap-px sm:grid-cols-2 lg:grid-cols-5">
+            <div data-hover="fill" className="grid w-full gap-px sm:grid-cols-2 lg:grid-cols-5">
               {g.structure.departments.map((d) => (
                 <div key={d} className="flex items-center justify-center bg-haze p-4 text-center text-sm font-bold text-navy">
                   {d}
@@ -47,7 +47,7 @@ export default async function GovernancePage({ params }: Props) {
       <section className="bg-mist">
         <Container className="py-20">
           <SectionTitle eyebrow={g.foundations.eyebrow} title={g.foundations.title} />
-          <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+          <div data-hover="line-top" className="grid gap-px sm:grid-cols-2 lg:grid-cols-3">
             {g.foundations.items.map((f) => (
               <div key={f.title} className="bg-white p-6">
                 <h3 className="font-bold text-navy">{f.title}</h3>
@@ -62,7 +62,7 @@ export default async function GovernancePage({ params }: Props) {
       <section className="bg-navy text-white">
         <Container className="py-20">
           <SectionTitle eyebrow={g.esg.eyebrow} title={g.esg.title} text={g.esg.text} dark />
-          <div className="grid gap-px md:grid-cols-3">
+          <div data-hover="glow" className="grid gap-px md:grid-cols-3">
             {g.esg.items.map((e) => (
               <div key={e.letter} className="bg-navy-700 p-6">
                 <p className="text-5xl font-black text-gold">{e.letter}</p>
@@ -78,7 +78,7 @@ export default async function GovernancePage({ params }: Props) {
       <section>
         <Container className="py-20">
           <SectionTitle eyebrow={g.powers.eyebrow} title={g.powers.title} />
-          <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+          <div data-hover="underline" className="grid gap-px sm:grid-cols-2 lg:grid-cols-3">
             {g.powers.items.map((p, i) => (
               <NumberCard key={p.title} number={pad(i + 1)} title={p.title} text={p.text} />
             ))}

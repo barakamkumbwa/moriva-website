@@ -19,7 +19,7 @@ export default async function InvestmentPage({ params }: Props) {
       <section>
         <Container className="py-20">
           <SectionTitle eyebrow={p.why.eyebrow} title={p.why.title} />
-          <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+          <div data-hover="line-left" className="grid gap-px sm:grid-cols-2 lg:grid-cols-3">
             {p.why.items.map((w, i) => (
               <NumberCard key={w.title} number={pad(i + 1)} title={w.title} text={w.text} />
             ))}
@@ -31,7 +31,7 @@ export default async function InvestmentPage({ params }: Props) {
       <section className="bg-navy text-white">
         <Container className="py-20">
           <SectionTitle eyebrow={p.tanzania.eyebrow} title={p.tanzania.title} dark />
-          <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-4">
+          <div data-hover="glow" className="grid gap-px sm:grid-cols-2 lg:grid-cols-4">
             {p.tanzania.items.map((item) => (
               <div key={item} className="flex items-center justify-center bg-navy-700 p-6 text-center font-bold">
                 {item}
@@ -45,7 +45,7 @@ export default async function InvestmentPage({ params }: Props) {
       <section className="bg-mist">
         <Container className="py-20">
           <SectionTitle eyebrow={p.models.eyebrow} title={p.models.title} />
-          <div className="grid gap-px border border-navy/10 bg-navy/10 sm:grid-cols-2 lg:grid-cols-5">
+          <div data-hover="fill" className="grid gap-px border border-navy/10 bg-navy/10 sm:grid-cols-2 lg:grid-cols-5">
             {p.models.items.map((m) => (
               <div key={m.title} className="bg-white p-5">
                 <h3 className="font-bold text-navy">{m.title}</h3>
@@ -60,7 +60,7 @@ export default async function InvestmentPage({ params }: Props) {
       <section>
         <Container className="py-20">
           <SectionTitle eyebrow={p.steps.eyebrow} title={p.steps.title} />
-          <ol className="grid gap-px sm:grid-cols-2 lg:grid-cols-4">
+          <ol data-hover="underline" className="grid gap-px sm:grid-cols-2 lg:grid-cols-4">
             {p.steps.items.map((step, i) => (
               <li key={step}>
                 <NumberCard number={String(i + 1)} title={step} />
